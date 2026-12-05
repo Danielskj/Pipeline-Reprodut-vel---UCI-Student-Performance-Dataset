@@ -2,6 +2,7 @@ dataset:
   name: student_performance
   source_url: "https://archive.ics.uci.edu/static/public/320/student+performance.zip"
   citation: "Cortez, P.; Silva, A. (2008). Using Data Mining to Predict Secondary School Student Performance. FUBUTEC 2008."
+  overlap_note: "Os dois arquivos do UCI (Matemática e Português) contêm estudantes em comum e não há identificador único de estudante; cruzar os registros exigiria uma regra específica deste dataset, o que reduziria a generalidade da pipeline."
   files:
     - name: student-mat.csv
       label: matematica
@@ -14,7 +15,46 @@ paths:
   raw: data/raw
   interim: data/interim
   processed: data/processed
+  tables: outputs/tables
   manifest: data/raw/manifest.json
   decisions_log: outputs/decisions_log.json
 
 seed: 42
+
+preprocessing:
+  missing_policy: keep        # keep | drop_rows
+  duplicates_policy: keep     # keep | drop
+  numeric_ranges:
+    age: [15, 22]
+    Medu: [0, 4]
+    Fedu: [0, 4]
+    traveltime: [1, 4]
+    studytime: [1, 4]
+    failures: [0, 4]
+    famrel: [1, 5]
+    freetime: [1, 5]
+    goout: [1, 5]
+    Dalc: [1, 5]
+    Walc: [1, 5]
+    health: [1, 5]
+    absences: [0, 93]
+    G1: [0, 20]
+    G2: [0, 20]
+    G3: [0, 20]
+  binary_columns:
+    school: [GP, MS]
+    sex: [F, M]
+    address: [R, U]
+    famsize: [LE3, GT3]
+    Pstatus: [A, T]
+    schoolsup: ["no", "yes"]
+    famsup: ["no", "yes"]
+    paid: ["no", "yes"]
+    activities: ["no", "yes"]
+    nursery: ["no", "yes"]
+    higher: ["no", "yes"]
+    internet: ["no", "yes"]
+    romantic: ["no", "yes"]
+  nominal_columns: [Mjob, Fjob, reason, guardian]
+  quasi_identifiers: [school, sex, age, address, famsize, Pstatus]
+  identifier_keywords: [nome, name, cpf, email, telefone, phone, endereco, id]

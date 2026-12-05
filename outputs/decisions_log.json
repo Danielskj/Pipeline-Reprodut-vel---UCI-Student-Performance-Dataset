@@ -1,7 +1,7 @@
 [
   {
     "etapa": "1-importacao",
-    "decisao": "Fonte dos dados: download de https://archive.ics.uci.edu/static/public/320/student+performance.zip. Hash SHA-256 e data de obtenção registrados em manifest.json.",
+    "decisao": "Fonte dos dados: arquivos já presentes em data/raw. Hash SHA-256 e data de obtenção registrados em manifest.json.",
     "justificativa": "Garante rastreabilidade da fonte e detecta alteração nos dados brutos."
   },
   {
@@ -13,5 +13,80 @@
     "etapa": "1-importacao",
     "decisao": "student-por.csv lido como 'portugues': 649 linhas x 33 colunas.",
     "justificativa": "Separador ';' e encoding 'utf-8' definidos na configuração."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "Cada arquivo é processado como dataset independente; a pipeline não cruza registros entre arquivos.",
+    "justificativa": "Os dois arquivos do UCI (Matemática e Português) contêm estudantes em comum e não há identificador único de estudante; cruzar os registros exigiria uma regra específica deste dataset, o que reduziria a generalidade da pipeline."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[matematica] Tipos padronizados: 16 colunas numéricas e 17 categóricas. Nenhum ajuste de conteúdo necessário.",
+    "justificativa": "Tipos explícitos evitam erros silenciosos nas estatísticas e gráficos das etapas seguintes."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[matematica] Nenhum valor ausente encontrado; nenhuma imputação aplicada.",
+    "justificativa": "Não há lacunas a tratar."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[matematica] Nenhuma linha duplicada encontrada.",
+    "justificativa": "Não há duplicatas a tratar."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[matematica] Todos os valores dentro do domínio esperado (faixas numéricas e categorias binárias).",
+    "justificativa": "Domínios definidos na configuração a partir da documentação do dataset."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[matematica] Nenhuma coluna com nome sugestivo de identificador direto (nome, CPF, e-mail etc.).",
+    "justificativa": "Verificação por palavras-chave nos nomes das colunas, conforme aspectos éticos (LGPD)."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[matematica] Risco de reidentificação por quase-identificadores (school, sex, age, address, famsize, Pstatus): menor grupo com 1 registro(s); 30 registro(s) únicos (7.6%).",
+    "justificativa": "Indicador aproximado (k-anonimato): grupos pequenos indicam combinações raras. Os dados já foram anonimizados pelos autores originais."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[matematica] Gerada versão codificada: colunas binárias em 0/1 e nominais em variáveis indicadoras (one-hot). A versão com rótulos originais é mantida para a análise descritiva.",
+    "justificativa": "Codificação só é necessária para usos numéricos posteriores; rótulos originais são mais legíveis em tabelas e gráficos."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[portugues] Tipos padronizados: 16 colunas numéricas e 17 categóricas. Nenhum ajuste de conteúdo necessário.",
+    "justificativa": "Tipos explícitos evitam erros silenciosos nas estatísticas e gráficos das etapas seguintes."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[portugues] Nenhum valor ausente encontrado; nenhuma imputação aplicada.",
+    "justificativa": "Não há lacunas a tratar."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[portugues] Nenhuma linha duplicada encontrada.",
+    "justificativa": "Não há duplicatas a tratar."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[portugues] Todos os valores dentro do domínio esperado (faixas numéricas e categorias binárias).",
+    "justificativa": "Domínios definidos na configuração a partir da documentação do dataset."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[portugues] Nenhuma coluna com nome sugestivo de identificador direto (nome, CPF, e-mail etc.).",
+    "justificativa": "Verificação por palavras-chave nos nomes das colunas, conforme aspectos éticos (LGPD)."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[portugues] Risco de reidentificação por quase-identificadores (school, sex, age, address, famsize, Pstatus): menor grupo com 1 registro(s); 31 registro(s) únicos (4.8%).",
+    "justificativa": "Indicador aproximado (k-anonimato): grupos pequenos indicam combinações raras. Os dados já foram anonimizados pelos autores originais."
+  },
+  {
+    "etapa": "2-preprocessamento",
+    "decisao": "[portugues] Gerada versão codificada: colunas binárias em 0/1 e nominais em variáveis indicadoras (one-hot). A versão com rótulos originais é mantida para a análise descritiva.",
+    "justificativa": "Codificação só é necessária para usos numéricos posteriores; rótulos originais são mais legíveis em tabelas e gráficos."
   }
 ]
