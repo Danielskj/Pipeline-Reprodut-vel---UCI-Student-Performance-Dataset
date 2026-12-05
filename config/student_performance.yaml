@@ -1,0 +1,20 @@
+dataset:
+  name: student_performance
+  source_url: "https://archive.ics.uci.edu/static/public/320/student+performance.zip"
+  citation: "Cortez, P.; Silva, A. (2008). Using Data Mining to Predict Secondary School Student Performance. FUBUTEC 2008."
+  files:
+    - name: student-mat.csv
+      label: matematica
+    - name: student-por.csv
+      label: portugues
+  separator: ";"
+  encoding: "utf-8"
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  manifest: data/raw/manifest.json
+  decisions_log: outputs/decisions_log.json
+
+seed: 42

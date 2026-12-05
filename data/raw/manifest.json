@@ -1,0 +1,20 @@
+{
+  "dataset": "student_performance",
+  "citation": "Cortez, P.; Silva, A. (2008). Using Data Mining to Predict Secondary School Student Performance. FUBUTEC 2008.",
+  "source_url": "https://archive.ics.uci.edu/static/public/320/student+performance.zip",
+  "retrieved_at_utc": "2026-12-05T20:28:03+00:00",
+  "python": "3.11.9",
+  "pandas": "3.1.2",
+  "files": [
+    {
+      "name": "student-mat.csv",
+      "sha256": "e47f9ee225e1ee6e69b7564e6dac7123e80b8486677fe111f351964cef5dec80",
+      "size_bytes": 56993
+    },
+    {
+      "name": "student-por.csv",
+      "sha256": "a7594a11d7771c0efe1a740824e0e833da9c4cad07c39a9766a874575563fb3f",
+      "size_bytes": 93220
+    }
+  ]
+}

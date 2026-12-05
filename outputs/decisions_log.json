@@ -1,0 +1,17 @@
+[
+  {
+    "etapa": "1-importacao",
+    "decisao": "Fonte dos dados: download de https://archive.ics.uci.edu/static/public/320/student+performance.zip. Hash SHA-256 e data de obtenção registrados em manifest.json.",
+    "justificativa": "Garante rastreabilidade da fonte e detecta alteração nos dados brutos."
+  },
+  {
+    "etapa": "1-importacao",
+    "decisao": "student-mat.csv lido como 'matematica': 395 linhas x 33 colunas.",
+    "justificativa": "Separador ';' e encoding 'utf-8' definidos na configuração."
+  },
+  {
+    "etapa": "1-importacao",
+    "decisao": "student-por.csv lido como 'portugues': 649 linhas x 33 colunas.",
+    "justificativa": "Separador ';' e encoding 'utf-8' definidos na configuração."
+  }
+]
