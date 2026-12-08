@@ -88,5 +88,25 @@
     "etapa": "2-preprocessamento",
     "decisao": "[portugues] Gerada versão codificada: colunas binárias em 0/1 e nominais em variáveis indicadoras (one-hot). A versão com rótulos originais é mantida para a análise descritiva.",
     "justificativa": "Codificação só é necessária para usos numéricos posteriores; rótulos originais são mais legíveis em tabelas e gráficos."
+  },
+  {
+    "etapa": "3-analise-descritiva",
+    "decisao": "[matematica] Estatísticas descritivas (média, mediana, desvio padrão, quartis e IQR) para 16 variáveis numéricas e distribuições de frequência para 17 categóricas.",
+    "justificativa": "Análise de caráter descritivo, sem testes inferenciais. Valores arredondados a 4 casas para evitar diferenças numéricas triviais entre ambientes."
+  },
+  {
+    "etapa": "3-analise-descritiva",
+    "decisao": "[matematica] Visualizações geradas: histogramas de 7 variáveis; boxplots de G3 por sex, school, higher, internet; dispersão: G3 x G1, G3 x G2, G3 x absences.",
+    "justificativa": "Variáveis escolhidas na seção 'descriptive' da configuração; as demais continuam nas tabelas."
+  },
+  {
+    "etapa": "3-analise-descritiva",
+    "decisao": "[portugues] Estatísticas descritivas (média, mediana, desvio padrão, quartis e IQR) para 16 variáveis numéricas e distribuições de frequência para 17 categóricas.",
+    "justificativa": "Análise de caráter descritivo, sem testes inferenciais. Valores arredondados a 4 casas para evitar diferenças numéricas triviais entre ambientes."
+  },
+  {
+    "etapa": "3-analise-descritiva",
+    "decisao": "[portugues] Visualizações geradas: histogramas de 7 variáveis; boxplots de G3 por sex, school, higher, internet; dispersão: G3 x G1, G3 x G2, G3 x absences.",
+    "justificativa": "Variáveis escolhidas na seção 'descriptive' da configuração; as demais continuam nas tabelas."
   }
 ]

@@ -4,6 +4,7 @@ import argparse
 import yaml
 
 from src.decisions import DecisionLog
+from src.describe import describe
 from src.ingest import ingest
 from src.preprocess import preprocess
 
@@ -20,8 +21,10 @@ def main() -> None:
 
     dfs = ingest(config, log)
     clean = preprocess(dfs, config, log)
+    describe(clean, config, log)
+
     for label, df in clean.items():
-        print(f"{label}: {df.shape[0]} linhas x {df.shape[1]} colunas (pré-processado)")
+        print(f"{label}: {df.shape[0]} linhas x {df.shape[1]} colunas")
 
     log.save()
     print(f"Log de decisões salvo em {config['paths']['decisions_log']}")

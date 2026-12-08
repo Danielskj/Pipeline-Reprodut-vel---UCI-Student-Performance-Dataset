@@ -16,6 +16,7 @@ paths:
   interim: data/interim
   processed: data/processed
   tables: outputs/tables
+  figures: outputs/figures
   manifest: data/raw/manifest.json
   decisions_log: outputs/decisions_log.json
 
@@ -58,3 +59,9 @@ preprocessing:
   nominal_columns: [Mjob, Fjob, reason, guardian]
   quasi_identifiers: [school, sex, age, address, famsize, Pstatus]
   identifier_keywords: [nome, name, cpf, email, telefone, phone, endereco, id]
+
+descriptive:
+  target: G3
+  main_numeric: [age, studytime, failures, absences, G1, G2, G3]
+  boxplot_by: [sex, school, higher, internet]
+  scatter_pairs: [[G1, G3], [G2, G3], [absences, G3]]
